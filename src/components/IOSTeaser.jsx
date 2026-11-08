@@ -4,7 +4,7 @@ import { AppleIcon, Magnetic, Reveal, SplitWords } from './ui';
 import { EASE } from '../lib/motion';
 import { sketchflow } from '../data/apps';
 
-const NOTIFY = 'mailto:pramith303@gmail.com?subject=Notify%20me%20when%20Sketchflow%20launches%20on%20iOS';
+const NOTIFY = './wishlist.html?app=sketchflow';
 
 function PhoneSketch() {
   const draw = (delay, duration = 1.6) => ({
@@ -99,7 +99,7 @@ export default function IOSTeaser() {
                     href={NOTIFY}
                     className="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-volt to-cyan text-on-accent px-6 py-3.5 font-bold shadow-[0_15px_40px_-10px_rgba(200,255,60,0.7)] active:scale-[0.97] transition-transform"
                   >
-                    <Bell size={18} /> Notify me at launch
+                    <Bell size={18} /> Join the iOS wishlist
                   </a>
                 </Magnetic>
                 <a href={sketchflow.playStore} target="_blank" rel="noopener noreferrer" className="font-semibold text-mute hover:text-fg transition-colors">

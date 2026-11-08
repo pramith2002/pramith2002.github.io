@@ -11,6 +11,9 @@ export default function StoreLinks({ product, compact = false }) {
       {product.playStore && <a className="button button-primary" href={product.playStore} target="_blank" rel="noopener noreferrer" aria-label={`Download ${product.shortName} on Google Play (opens in a new tab)`}>
         <GooglePlayIcon />{compact ? 'Download' : 'Get it on Google Play'}<ArrowUpRight size={15} />
       </a>}
+      {!compact && product.wishlist && !product.comingSoon && !product.appStore && <a className="button button-secondary" href={wishlistUrl(product)} aria-label={`Join the ${product.shortName} iOS wishlist`}>
+        <AppleIcon />Join the iOS wishlist
+      </a>}
       {product.appStore && <a className="button button-secondary" href={product.appStore} target="_blank" rel="noopener noreferrer" aria-label={`Download ${product.shortName} on the App Store (opens in a new tab)`}>
         <AppleIcon />{compact ? 'App Store' : 'Download on the App Store'}<ArrowUpRight size={15} />
       </a>}

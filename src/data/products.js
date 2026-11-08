@@ -13,6 +13,12 @@ export const products = [
     features: sketchflow.story.map((item) => ({ title: item.kicker, desc: item.desc, icon: item.icon })),
     appStore: null,
     availabilityNote: 'Available on Android. An iOS version is in development.',
+    // iOS is not out yet, so Sketchflow also has a wishlist page.
+    wishlist: {
+      label: 'Coming to iOS',
+      title: 'Sketchflow on iPhone & iPad',
+      summary: 'Sketchflow is coming to iPhone and iPad, with the same AR tracing and template library, rebuilt for Apple devices.',
+    },
   },
   {
     ...arrowmio,
@@ -31,6 +37,7 @@ export const products = [
     summary: 'A private, offline budget that gives you one number: what you can safely spend today. No bank login, no account.',
     appStore: null,
     availabilityNote: 'Coming soon to Android. Join the wishlist and we will email you when it launches.',
+    wishlist: { label: 'Coming soon', title: 'ZeroPoint' },
   },
   ...otherApps.map((app) => ({
     ...app,

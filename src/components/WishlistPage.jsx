@@ -8,12 +8,14 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function pickProduct() {
   const id = new URLSearchParams(window.location.search).get('app');
-  return products.find((item) => item.id === id && item.comingSoon)
-    ?? products.find((item) => item.comingSoon);
+  return products.find((item) => item.id === id && item.wishlist)
+    ?? products.find((item) => item.wishlist);
 }
 
 export default function WishlistPage() {
   const product = pickProduct();
+  const title = product?.wishlist.title ?? 'what we build next';
+  const summary = product?.wishlist.summary ?? product?.summary;
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [website, setWebsite] = useState(''); // hidden field; bots fill it, people don't
@@ -62,12 +64,12 @@ export default function WishlistPage() {
           {product && (
             <div className="product-heading">
               <img src={product.logo} alt="" width="90" height="90" />
-              <div><SectionLabel>Coming soon</SectionLabel><p className="wishlist-app">{product.shortName}</p></div>
+              <div><SectionLabel>{product.wishlist.label}</SectionLabel><p className="wishlist-app">{product.shortName}</p></div>
             </div>
           )}
-          <h1 id="wishlist-title">Be first to try {product ? product.shortName : 'what we build next'}.</h1>
+          <h1 id="wishlist-title">Be first to try {title}.</h1>
           <p className="product-summary">
-            {product ? product.summary : 'Join the wishlist and hear about new apps from Horizon Builds.'}{' '}
+            {summary ?? 'Join the wishlist and hear about new apps from Horizon Builds.'}{' '}
             Leave your name and email and we will tell you the day it launches. No spam, and we never share your email.
           </p>
           {product && <a href={productUrl(product)} className="text-link wishlist-explore">See what {product.shortName} does <ArrowUpRight size={15} /></a>}
@@ -78,7 +80,7 @@ export default function WishlistPage() {
             <div className="wishlist-done" role="status">
               <span className="wishlist-done-icon"><Check size={26} /></span>
               <h2>You are on the list.</h2>
-              <p>Thanks, {name.trim().split(' ')[0]}. We will email {email.trim()} when {product?.shortName ?? 'it'} is ready.</p>
+              <p>Thanks, {name.trim().split(' ')[0]}. We will email {email.trim()} when {product ? title : 'it'} is ready.</p>
               {product && <a href={productUrl(product)} className="button button-secondary">Explore {product.shortName} <ArrowUpRight size={15} /></a>}
             </div>
           ) : (
