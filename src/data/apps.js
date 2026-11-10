@@ -10,6 +10,7 @@ export const sketchflow = {
   playStore: 'https://play.google.com/store/apps/details?id=com.horizon.ardrawingsketchflow',
   reviews: 'https://play.google.com/store/apps/details?id=com.horizon.ardrawingsketchflow&showAllReviews=true',
   privacyUrl: './privacy-ar.html',
+  termsUrl: './sketchflow-terms.html',
   video: {
     id: 'vqYZsKthBdE',
     title: 'Pick a Template, Draw It on Paper',

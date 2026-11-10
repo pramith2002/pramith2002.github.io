@@ -1,5 +1,5 @@
 import { lazy, Suspense, useRef } from 'react';
-import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Play, Shield } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Play, Shield, FileText } from 'lucide-react';
 import { Icon, Reveal, SectionLabel } from './ui';
 import StoreLinks from './StoreLinks';
 import LaunchFilm from './LaunchFilm';
@@ -78,6 +78,7 @@ export default function ProductPage({ product }) {
             <div className="product-utility-links">
               {trailerAnchor && <a href={trailerAnchor}><Play size={15} /> Watch trailer</a>}
               {product.privacyUrl && <a href={product.privacyUrl}><Shield size={15} /> Privacy policy</a>}
+              {product.termsUrl && <a href={product.termsUrl}><FileText size={15} /> Terms of service</a>}
               <a href="./contact.html">App support <ArrowUpRight size={15} /></a>
             </div>
           </div>
