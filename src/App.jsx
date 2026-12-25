@@ -1,7 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, useReducedMotion } from 'framer-motion';
-import Lenis from 'lenis';
-import Preloader from './components/Preloader';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
 import Marquee from './components/Marquee';
@@ -11,22 +9,31 @@ import GameTrailer from './components/GameTrailer';
 import IOSTeaser from './components/IOSTeaser';
 import Studio from './components/Studio';
 import Contact from './components/Contact';
-import ProductPage from './components/ProductPage';
-import WishlistPage from './components/WishlistPage';
+import { LITE } from './lib/device';
 import { products } from './data/products';
+
+// Loaded only where they are used, so phones never download the intro animation.
+const Preloader = lazy(() => import('./components/Preloader'));
+const ProductPage = lazy(() => import('./components/ProductPage'));
+const WishlistPage = lazy(() => import('./components/WishlistPage'));
 
 function useSmoothScroll(enabled) {
   useEffect(() => {
     if (!enabled) return;
-    const lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4), anchors: { offset: -20 } });
-    window.__lenis = lenis;
-    let raf = requestAnimationFrame(function loop(time) {
-      lenis.raf(time);
-      raf = requestAnimationFrame(loop);
+    let raf, lenis, stopped = false;
+    import('lenis').then(({ default: Lenis }) => {
+      if (stopped) return;
+      lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4), anchors: { offset: -20 } });
+      window.__lenis = lenis;
+      raf = requestAnimationFrame(function loop(time) {
+        lenis.raf(time);
+        raf = requestAnimationFrame(loop);
+      });
     });
     return () => {
+      stopped = true;
       cancelAnimationFrame(raf);
-      lenis.destroy();
+      lenis?.destroy();
       delete window.__lenis;
     };
   }, [enabled]);
@@ -38,12 +45,12 @@ export default function App() {
   const isWishlist = filename === 'wishlist.html';
   const isSubpage = Boolean(product) || isWishlist;
   const reduce = useReducedMotion();
-  const [loading, setLoading] = useState(!reduce && !isSubpage);
-  const [ready, setReady] = useState(Boolean(reduce || isSubpage));
+  const [loading, setLoading] = useState(!LITE && !reduce && !isSubpage);
+  const [ready, setReady] = useState(Boolean(LITE || reduce || isSubpage));
   const reveal = useCallback(() => setReady(true), []);
   const done = useCallback(() => setLoading(false), []);
 
-  useSmoothScroll(!reduce && !loading);
+  useSmoothScroll(!LITE && !reduce && !loading);
 
   useEffect(() => {
     if (!loading) return;
@@ -68,10 +75,12 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <a href="#main" className="skip-link">Skip to content</a>
       <div className="grain" aria-hidden="true" />
-      <AnimatePresence>{loading && <Preloader onReveal={reveal} onDone={done} />}</AnimatePresence>
+      <Suspense fallback={<div className="fixed inset-0 z-[70] bg-ink" />}><AnimatePresence>{loading && <Preloader onReveal={reveal} onDone={done} />}</AnimatePresence></Suspense>
       <Nav ready={ready} product={product} />
       <main id="main" tabIndex={-1}>
-        {isWishlist ? <WishlistPage /> : product ? <ProductPage product={product} /> : (
+        {isSubpage ? (
+          <Suspense fallback={<div className="min-h-screen" />}>{isWishlist ? <WishlistPage /> : <ProductPage product={product} />}</Suspense>
+        ) : (
           <>
             <Hero ready={ready} />
             <Marquee />

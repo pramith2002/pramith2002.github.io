@@ -395,3 +395,25 @@ span.privacy-link:hover { color: var(--color-mute); }
 @media (max-width: 600px) {
   .wishlist-card { padding: 24px 20px; border-radius: 22px; }
 }
+
+/* Landscape games */
+.product-cover-wide > img { height: auto; width: 100%; transform: rotate(2deg); }
+.product-screenshot-wide { height: auto; width: min(85vw, 640px); aspect-ratio: 16 / 9; }
+
+/* Phones and tablets: same look, but nothing that has to be redrawn on every frame.
+   Keep this condition the same as in src/lib/device.js. */
+@keyframes marquee-lite { to { transform: translateX(-50%); } }
+.marquee-lite { animation: marquee-lite 26s linear infinite; }
+@media (hover: none), (max-width: 767px) {
+  .grain { display: none; }
+  .text-brand { animation: none; }
+  .glass { background: color-mix(in srgb, var(--color-ink-2) 94%, transparent); }
+  .glass, [class*="backdrop-blur"] { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  /* Glows fade out with a mask instead of a very large blur. */
+  [class*="blur-["], .blur-3xl {
+    filter: none;
+    -webkit-mask-image: radial-gradient(closest-side, #000, transparent);
+    mask-image: radial-gradient(closest-side, #000, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .marquee-lite { animation: none; } }

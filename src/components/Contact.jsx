@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { HorizonMark, Magnetic, Scribble, SplitWords, YouTubeIcon } from './ui';
+import { LITE } from '../lib/device';
 import { DEV_PROFILE, YT_CHANNEL, arrowmio, otherApps, sketchflow } from '../data/apps';
 
 export default function Contact() {
@@ -14,7 +15,7 @@ export default function Contact() {
     <footer id="contact" ref={ref} className="relative overflow-hidden pt-28 md:pt-40">
       {/* Rising horizon sun */}
       <motion.div
-        style={{ y: sunY, scale: sunScale }}
+        style={LITE ? undefined : { y: sunY, scale: sunScale }}
         className="absolute left-1/2 -translate-x-1/2 bottom-[-55vw] md:bottom-[-38vw] w-[140vw] md:w-[90vw] aspect-square rounded-full bg-gradient-to-b from-volt via-[#5dffb0] to-cyan opacity-25 blur-[60px] pointer-events-none"
       />
 

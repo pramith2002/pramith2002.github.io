@@ -3,9 +3,12 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { Lock, Mail, Sparkles, WifiOff } from 'lucide-react';
 import { Reveal, SectionLabel } from './ui';
 import { EASE, trackSpotlight } from '../lib/motion';
+import { LITE } from '../lib/device';
 
 const MANIFESTO =
   'We are two developers who believe a great app should feel like a good pencil: simple, reliable, and quietly brilliant. We sweat the details, keep your data on your device, and ship tools people actually love to open.';
+
+const MANIFESTO_STYLE = 'font-display font-bold tracking-tight leading-[1.12] text-[clamp(1.75rem,4.2vw,3.75rem)]';
 
 function Word({ children, progress, range }) {
   const opacity = useTransform(progress, range, [0.12, 1]);
@@ -17,12 +20,12 @@ function Word({ children, progress, range }) {
   );
 }
 
-function Manifesto() {
+function ScrollManifesto() {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.45'] });
   const words = MANIFESTO.split(' ');
   return (
-    <p ref={ref} className="font-display font-bold tracking-tight leading-[1.12] text-[clamp(1.75rem,4.2vw,3.75rem)]">
+    <p ref={ref} className={MANIFESTO_STYLE}>
       {words.map((w, i) => (
         <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
           {w}
@@ -30,6 +33,10 @@ function Manifesto() {
       ))}
     </p>
   );
+}
+
+function Manifesto() {
+  return LITE ? <p className={MANIFESTO_STYLE}>{MANIFESTO}</p> : <ScrollManifesto />;
 }
 
 const PRINCIPLES = [

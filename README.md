@@ -19,10 +19,15 @@ A React + Vite website for Horizon Builds. The homepage retains its animated spl
 | Flipbook 2D | `/flipbook.html` |
 | Expiry Guard | `/expiryguard.html` |
 | ZeroPoint (coming soon) | `/zeropoint.html` |
-| Wishlist sign-up | `/wishlist.html?app=zeropoint`, `/wishlist.html?app=sketchflow` (iOS) |
+| Heavy Driving Game (under development, working name) | `/driving-game.html` |
+| Wishlist sign-up | `/wishlist.html?app=zeropoint`, `/wishlist.html?app=sketchflow` (iOS), `/wishlist.html?app=driving-game` |
 | Contact and support | `/contact.html` |
 
 Product pages are separate HTML entry points, so direct links and refreshes work on GitHub Pages without routing rewrites. The existing workflow builds `dist/` and deploys from `main` or `master`.
+
+## Phones
+
+Phones and tablets get the same content without the intro animation, smooth scrolling, blurs and per-frame effects, which could freeze or crash mobile browsers. `src/lib/device.js` and the last part of `src/index.css` decide this with the same condition; keep them in step.
 
 ## Product content
 
@@ -34,7 +39,7 @@ Privacy documents and contact information live in `public/`. App assets live in 
 
 ## Wishlist (Google Sheets)
 
-Products with a `wishlist` entry in `src/data/products.js` get a page at `wishlist.html?app=<id>`: ZeroPoint (coming soon) and Sketchflow (iOS version). The App column in the Sheet holds the product id. The form posts name and email to a Google Apps Script web app, which appends a row to a Google Sheet.
+Products with a `wishlist` entry in `src/data/products.js` get a page at `wishlist.html?app=<id>`: ZeroPoint (coming soon), Sketchflow (iOS version) and Heavy Driving Game (Android and iOS). The App column in the Sheet holds the product id. The form posts name and email to a Google Apps Script web app, which appends a row to a Google Sheet.
 
 1. Create a Google Sheet, open Extensions > Apps Script, and paste `google-apps-script/wishlist.gs`.
 2. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone.

@@ -2,14 +2,17 @@ import { useRef } from 'react';
 import {
   motion, useAnimationFrame, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, useVelocity,
 } from 'framer-motion';
+import { LITE } from '../lib/device';
 
 const wrap = (min, max, v) => {
   const r = max - min;
   return ((((v - min) % r) + r) % r) + min;
 };
 
+const TRACK = 'marquee-track flex font-display font-extrabold tracking-tight text-5xl md:text-8xl uppercase';
+
 /** Infinite ticker that speeds up and reverses with scroll velocity. */
-function Row({ items, baseVelocity, outline }) {
+function MovingTrack({ baseVelocity, children }) {
   const reduce = useReducedMotion();
   const baseX = useMotionValue(0);
   const { scrollY } = useScroll();
@@ -28,6 +31,10 @@ function Row({ items, baseVelocity, outline }) {
     baseX.set(baseX.get() + move);
   });
 
+  return <motion.div className={TRACK} style={{ x }}>{children}</motion.div>;
+}
+
+function Row({ items, baseVelocity, outline }) {
   const content = items.map((t, i) => (
     <span key={i} className="flex items-center gap-8 md:gap-12 pr-8 md:pr-12">
       <span
@@ -44,9 +51,10 @@ function Row({ items, baseVelocity, outline }) {
 
   return (
     <div className="overflow-hidden whitespace-nowrap flex">
-      <motion.div className="marquee-track flex font-display font-extrabold tracking-tight text-5xl md:text-8xl uppercase" style={{ x }}>
-        {content}{content}{content}{content}
-      </motion.div>
+      {LITE
+        // Phones let the browser move the strip by itself, with no work on every frame.
+        ? <div className={`${TRACK} marquee-lite`} style={{ animationDirection: baseVelocity > 0 ? 'reverse' : 'normal' }}>{content}{content}</div>
+        : <MovingTrack baseVelocity={baseVelocity}>{content}{content}{content}{content}</MovingTrack>}
     </div>
   );
 }

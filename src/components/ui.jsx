@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 
 import { EASE } from '../lib/motion';
+import { LITE } from '../lib/device';
 
 const ICONS = {
   Bell, Brush, CalendarRange, Camera, Download, Eye, FileText, Film, Focus, Grid3x3, Layers, LayoutGrid,
@@ -70,7 +71,7 @@ export function Reveal({ children, delay = 0, y = 40, className, as = 'div', ...
   return (
     <Cmp
       className={className}
-      initial={{ opacity: 0, y }}
+      initial={LITE ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-10% 0px' }}
       transition={{ duration: 0.9, ease: EASE, delay }}
@@ -84,6 +85,7 @@ export function Reveal({ children, delay = 0, y = 40, className, as = 'div', ...
 /** Words slide up from behind a mask, one after another. */
 export function SplitWords({ text, className, wordClassName, delay = 0, stagger = 0.06, inView = true }) {
   const words = text.split(' ');
+  if (LITE) return <span className={className}>{words.map((w, i) => <span key={i} className={`inline-block ${wordClassName ?? ''}`}>{w}{i < words.length - 1 ? '\u00a0' : ''}</span>)}</span>;
   const trigger = inView
     ? { initial: 'hidden', whileInView: 'show', viewport: { once: true, margin: '-10% 0px' } }
     : { initial: 'hidden', animate: 'show' };
@@ -142,6 +144,8 @@ export function Magnetic({ children, strength = 0.35, className }) {
     y.set((e.clientY - (r.top + r.height / 2)) * strength);
   };
   const reset = () => { x.set(0); y.set(0); };
+
+  if (LITE) return <div className={className}>{children}</div>;
 
   return (
     <motion.div ref={ref} onMouseMove={onMove} onMouseLeave={reset} style={{ x: sx, y: sy }} className={className}>

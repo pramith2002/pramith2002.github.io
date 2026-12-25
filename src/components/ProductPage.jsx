@@ -29,7 +29,7 @@ function Screenshots({ product }) {
         </div>
       </div>
       <div ref={strip} id="screenshot-strip" className="screenshot-strip" tabIndex={0} role="region" aria-label={`${product.shortName} screenshots; scroll for more`}>
-        {product.screenshots.map((src, i) => <img key={src} src={src} alt={`${product.shortName} app screenshot ${i + 1} of ${product.screenshots.length}`} loading="lazy" className="product-screenshot" />)}
+        {product.screenshots.map((src, i) => <img key={src} src={src} alt={`${product.shortName} ${product.category.toLowerCase()} screenshot ${i + 1} of ${product.screenshots.length}`} loading="lazy" decoding="async" className={`product-screenshot ${product.landscape ? 'product-screenshot-wide' : ''}`} />)}
       </div>
     </section>
   );
@@ -40,7 +40,7 @@ function AppDetails({ product }) {
     <div className="site-shell">
       <section className="product-section" aria-labelledby="features-title">
         <div className="product-about">
-          <div><SectionLabel>Major features</SectionLabel><h2 id="features-title">Your ideas. More possibilities.</h2></div>
+          <div><SectionLabel>Major features</SectionLabel><h2 id="features-title">{product.featuresTitle ?? 'Your ideas. More possibilities.'}</h2></div>
           <div>{product.description.split('\n\n').map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
         </div>
         <div className="feature-grid">
@@ -82,7 +82,7 @@ export default function ProductPage({ product }) {
               <a href="./contact.html">App support <ArrowUpRight size={15} /></a>
             </div>
           </div>
-          <div className="product-cover"><div className="product-cover-glow" /><img src={product.screenshots[0]} alt={`${product.shortName} preview`} fetchPriority="high" /><span className="cover-caption">{product.name}</span></div>
+          <div className={`product-cover ${product.landscape ? 'product-cover-wide' : ''}`}><div className="product-cover-glow" /><img src={product.screenshots[0]} alt={`${product.shortName} preview`} fetchPriority="high" /><span className="cover-caption">{product.name}</span></div>
         </section>
       </div>
       <Suspense fallback={<p role="status" className="site-shell py-12">Loading app details…</p>}>
@@ -95,7 +95,7 @@ export default function ProductPage({ product }) {
       <aside className="product-next site-shell">
         <h2>More from Horizon Builds</h2>
         <div>{products.filter((item) => item.id !== product.id).map((item) => (
-          <a href={productUrl(item)} key={item.id}><img src={item.logo} alt="" width="42" height="42" /><span>{item.shortName}</span><ArrowUpRight size={16} /></a>
+          <a href={productUrl(item)} key={item.id}><img src={item.logo} alt="" width="42" height="42" loading="lazy" /><span>{item.shortName}</span><ArrowUpRight size={16} /></a>
         ))}</div>
       </aside>
     </>

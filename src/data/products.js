@@ -1,4 +1,4 @@
-import { arrowmio, otherApps, sketchflow, zeropoint } from './apps';
+import { arrowmio, drivingGame, otherApps, sketchflow, zeropoint } from './apps';
 
 // Add appStore when a product's App Store listing is available.
 export const products = [
@@ -38,6 +38,18 @@ export const products = [
     appStore: null,
     availabilityNote: 'Coming soon to Android. Join the wishlist and we will email you when it launches.',
     wishlist: { label: 'Coming soon', title: 'ZeroPoint' },
+  },
+  {
+    ...drivingGame,
+    category: 'Game',
+    genre: 'Driving simulation',
+    label: 'Under development',
+    summary: 'Drive a backhoe loader and a tipper truck with real mechanisms, real physics and real weight. Coming to Android and iOS.',
+    appStore: null,
+    comingTo: 'Coming to Android and iOS',
+    featuresTitle: 'Real machines. Real weight.',
+    availabilityNote: 'Coming to Android and iOS. Join the wishlist and we will email you when it launches.',
+    wishlist: { label: 'Android and iOS', title: 'our heavy driving game' },
   },
   ...otherApps.map((app) => ({
     ...app,

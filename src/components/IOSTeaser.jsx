@@ -3,6 +3,7 @@ import { Bell } from 'lucide-react';
 import { AppleIcon, Magnetic, Reveal, SplitWords } from './ui';
 import { EASE } from '../lib/motion';
 import { sketchflow } from '../data/apps';
+import { LITE } from '../lib/device';
 
 const NOTIFY = './wishlist.html?app=sketchflow';
 
@@ -31,6 +32,7 @@ function PhoneSketch() {
       <motion.img
         src={sketchflow.logo}
         alt=""
+        loading="lazy"
         initial={{ opacity: 0, scale: 0.85 }}
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true }}
@@ -61,7 +63,7 @@ function PhoneSketch() {
         <div className="h-1.5 rounded-full bg-fg/10 overflow-hidden">
           <motion.div
             className="h-full rounded-full bg-gradient-to-r from-volt to-cyan"
-            animate={{ x: ['-100%', '120%'] }}
+            animate={LITE ? undefined : { x: ['-100%', '120%'] }}
             transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
             style={{ width: '45%' }}
           />

@@ -3,6 +3,7 @@ import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowUpRight, Download, LayoutGrid, Play } from 'lucide-react';
 import { AppleIcon, Magnetic, Scribble, SplitWords } from './ui';
 import { EASE } from '../lib/motion';
+import { LITE } from '../lib/device';
 import { arrowmio, otherApps, sketchflow } from '../data/apps';
 
 const showcase = [sketchflow, arrowmio, ...otherApps];
@@ -23,7 +24,7 @@ export default function Hero({ ready }) {
 
   const mx = useSpring(0, { stiffness: 60, damping: 20 });
   const my = useSpring(0, { stiffness: 60, damping: 20 });
-  const onMove = (e) => {
+  const onMove = LITE ? undefined : (e) => {
     mx.set(e.clientX / window.innerWidth - 0.5);
     my.set(e.clientY / window.innerHeight - 0.5);
   };
@@ -33,8 +34,9 @@ export default function Hero({ ready }) {
   const chipA = useParallax(mx, my, 70);
   const chipB = useParallax(mx, my, -55);
 
+  // Phones show everything at once instead of waiting for the entrance animations.
   const show = (delay) => ({
-    initial: { opacity: 0, y: 30, scale: 0.9 },
+    initial: LITE ? false : { opacity: 0, y: 30, scale: 0.9 },
     animate: ready ? { opacity: 1, y: 0, scale: 1 } : {},
     transition: { duration: 1.1, ease: EASE, delay },
   });
@@ -50,21 +52,21 @@ export default function Hero({ ready }) {
       <div className="absolute inset-0 dot-grid pointer-events-none" />
       <motion.div
         className="absolute -top-40 -left-40 w-[70vw] h-[70vw] max-w-[900px] max-h-[900px] rounded-full bg-volt/12 blur-[140px] pointer-events-none"
-        animate={{ x: [0, 80, -40, 0], y: [0, 60, 20, 0] }}
+        animate={LITE ? undefined : { x: [0, 80, -40, 0], y: [0, 60, 20, 0] }}
         transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
       />
       <motion.div
         className="absolute -bottom-60 -right-40 w-[60vw] h-[60vw] max-w-[800px] max-h-[800px] rounded-full bg-cyan/15 blur-[140px] pointer-events-none"
-        animate={{ x: [0, -60, 30, 0], y: [0, -40, 30, 0] }}
+        animate={LITE ? undefined : { x: [0, -60, 30, 0], y: [0, -40, 30, 0] }}
         transition={{ duration: 26, repeat: Infinity, ease: 'easeInOut' }}
       />
 
       <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-10 grid lg:grid-cols-12 gap-14 lg:gap-6 items-center">
         {/* Copy */}
-        <motion.div style={{ y: textY, opacity: textOpacity }} className="lg:col-span-7 relative z-10">
+        <motion.div style={LITE ? undefined : { y: textY, opacity: textOpacity }} className="lg:col-span-7 relative z-10">
           <motion.a
             href="#apps"
-            initial={{ opacity: 0, y: 20 }}
+            initial={LITE ? false : { opacity: 0, y: 20 }}
             animate={ready ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
             className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 glass rounded-full pl-3 pr-4 py-2 text-xs sm:text-sm font-semibold hover:border-volt/40 transition-colors"
@@ -93,7 +95,7 @@ export default function Hero({ ready }) {
           </h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={LITE ? false : { opacity: 0, y: 20 }}
             animate={ready ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 1, ease: EASE, delay: 0.7 }}
             className="mt-8 max-w-xl text-lg md:text-xl text-mute leading-relaxed"
@@ -103,7 +105,7 @@ export default function Hero({ ready }) {
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={LITE ? false : { opacity: 0, y: 20 }}
             animate={ready ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 1, ease: EASE, delay: 0.85 }}
             className="mt-10 flex flex-wrap items-center gap-4"
@@ -127,7 +129,7 @@ export default function Hero({ ready }) {
         </motion.div>
 
         {/* Collage */}
-        <motion.div style={{ y: artY, rotate: artRotate }} className="lg:col-span-5 relative h-[440px] sm:h-[520px] lg:h-[600px]">
+        <motion.div style={LITE ? undefined : { y: artY, rotate: artRotate }} className="lg:col-span-5 relative h-[440px] sm:h-[520px] lg:h-[600px]">
           <div className="absolute inset-0 flex items-center justify-center">
             {/* Back screenshot */}
             <motion.div style={back} className="absolute left-[2%] sm:left-[8%] lg:left-[-6%] top-[8%]">
@@ -153,7 +155,7 @@ export default function Hero({ ready }) {
                 <div className="absolute -inset-6 rounded-[48px] bg-gradient-to-br from-volt/50 to-cyan/50 blur-3xl opacity-70" />
                 <motion.div
                   className="relative w-[240px] sm:w-[300px] lg:w-[330px] rounded-[32px] bg-ink-2/95 backdrop-blur-xl border border-fg/15 p-6 sm:p-8 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)]"
-                  animate={{ y: [0, -12, 0] }}
+                  animate={LITE ? undefined : { y: [0, -12, 0] }}
                   transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
                 >
                   <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-mute">A little world of possibility</p>
@@ -174,7 +176,7 @@ export default function Hero({ ready }) {
             <motion.div style={chipA} className="absolute left-0 sm:left-[4%] lg:-left-[10%] bottom-0 sm:bottom-[12%]">
               <motion.div {...show(0.9)} className="glass rounded-2xl px-4 py-3 shadow-xl">
                 <div className="flex items-center gap-2">
-                  <img src={otherApps[0].logo} alt="" className="w-8 h-8 rounded-lg" />
+                  <img src={otherApps[0].logo} alt="" decoding="async" className="w-8 h-8 rounded-lg" />
                   <span className="font-display text-3xl font-extrabold">2K+</span>
                 </div>
                 <p className="text-xs text-mute mt-0.5">Flipbook 2D downloads</p>
@@ -220,7 +222,7 @@ export default function Hero({ ready }) {
                 strokeWidth="2.5"
                 strokeLinejoin="round"
                 initial={{ pathLength: 0 }}
-                animate={ready ? { pathLength: 1, rotate: 360 } : {}}
+                animate={ready ? { pathLength: 1, rotate: LITE ? 0 : 360 } : {}}
                 transition={{ pathLength: { duration: 1.4, delay: 1.2 }, rotate: { duration: 20, repeat: Infinity, ease: 'linear' } }}
               />
             </svg>

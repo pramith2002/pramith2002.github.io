@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowUpRight, Play } from 'lucide-react';
 import { Magnetic, Reveal, SectionLabel, SplitWords, YouTubeIcon } from './ui';
 import { sketchflow, YT_CHANNEL } from '../data/apps';
+import { LITE } from '../lib/device';
 
 export default function LaunchFilm() {
   const ref = useRef(null);
@@ -39,7 +40,7 @@ export default function LaunchFilm() {
 
         <div ref={ref} className="mt-12 md:mt-16" style={{ perspective: 1400 }}>
           <motion.div
-            style={{ scale, borderRadius: radius, rotateX }}
+            style={LITE ? { borderRadius: 28 } : { scale, borderRadius: radius, rotateX }}
             className="relative aspect-video w-full overflow-hidden bg-ink-3 ring-1 ring-fg/10 shadow-[0_60px_120px_-30px_rgba(200,255,60,0.35)]"
           >
             <AnimatePresence mode="wait">
@@ -63,7 +64,7 @@ export default function LaunchFilm() {
                   className="group absolute inset-0 w-full h-full cursor-pointer"
                   aria-label={`Play video: ${title}`}
                 >
-                  <motion.img src={poster} alt="" style={{ scale: posterScale }} className="absolute inset-0 w-full h-full object-cover" />
+                  <motion.img src={poster} alt="" loading="lazy" decoding="async" style={LITE ? undefined : { scale: posterScale }} className="absolute inset-0 w-full h-full object-cover" />
                   <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent group-hover:from-black/50 transition-colors duration-500" />
                   <span className="absolute inset-0 grid place-items-center">
                     <Magnetic strength={0.4}>
@@ -80,7 +81,7 @@ export default function LaunchFilm() {
         </div>
 
         <Reveal className="mt-8 flex items-center gap-4">
-          <img src={sketchflow.logo} alt="" className="w-12 h-12 md:w-14 md:h-14 rounded-2xl ring-1 ring-fg/20" />
+          <img src={sketchflow.logo} alt="" loading="lazy" className="w-12 h-12 md:w-14 md:h-14 rounded-2xl ring-1 ring-fg/20" />
           <div>
             <p className="font-display text-lg md:text-2xl font-bold">{title}</p>
             <p className="text-sm text-mute">Draw & Paint: Sketchflow · Official launch video</p>

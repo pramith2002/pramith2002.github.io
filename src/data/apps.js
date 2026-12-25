@@ -133,8 +133,8 @@ export const arrowmio = {
   name: 'Arrowmio: Tap Puzzle Game',
   shortName: 'Arrowmio',
   tagline: 'Tap. Clear. Repeat.',
-  logo: 'assets/arrowmio/icon.png',
-  screenshots: [1, 2, 3, 4, 5, 6, 7, 8].map((i) => `assets/arrowmio/s${i}.png`),
+  logo: 'assets/arrowmio/icon.webp',
+  screenshots: [1, 2, 3, 4, 5, 6, 7, 8].map((i) => `assets/arrowmio/s${i}.webp`),
   playStore: 'https://play.google.com/store/apps/details?id=com.horizon.arrowmio&hl=en_IN',
   trailer: 'https://youtube.com/shorts/vGXsowecVNY',
   description:
@@ -167,5 +167,31 @@ Log spending in seconds from your home-screen widget. ZeroPoint is private and w
     { title: 'Bills and subscriptions', desc: 'Fixed bills stay reserved until they are paid. See what each subscription costs you over time.', icon: 'Bell' },
     { title: 'No bank login', desc: 'Nothing to link and nothing to break. Import a bank statement instead, with duplicate checks.', icon: 'Lock' },
     { title: 'Encrypted backup', desc: 'Back up everything to a password-protected file you control. Optional app lock and hidden amounts.', icon: 'ShieldCheck' },
+  ],
+};
+
+// The game has no final name yet. Change name and shortName here when it does; keep the id, because the
+// wishlist link on YouTube and the Google Sheet use it.
+export const drivingGame = {
+  id: 'driving-game',
+  name: 'Heavy Driving Game',
+  shortName: 'Heavy Driving Game',
+  tagline: 'Drive real heavy machines. Feel every tonne.',
+  logo: 'assets/driving-game/logo.webp',
+  screenshots: Array.from({ length: 7 }, (_, i) => `assets/driving-game/s${i + 1}.webp`),
+  landscape: true,
+  playStore: null,
+  privacyUrl: null,
+  comingSoon: true,
+  description: `A heavy machinery game for Android and iOS, built around real mechanisms, real physics and real weight. Dig with a backhoe loader, fill the truck, then get the load where it needs to go.
+
+Take a corner too fast with 8 tonnes on the back and the truck will roll over. Drive into soft ground and it will sink. The game is still under development, so everything may change.`,
+  features: [
+    { title: 'Every arm works', desc: 'Front shovel, back arm, bucket and stabilisers all move like the real machine, each on its own control.', icon: 'Layers' },
+    { title: 'Weight you can feel', desc: 'The load leans the truck in corners, presses on the suspension and changes how it brakes and climbs.', icon: 'Target' },
+    { title: 'Soil that moves', desc: 'Dig it, push it, pile it up and tip it out. The ground keeps the shape you leave it in.', icon: 'Zap' },
+    { title: 'Wheels that react', desc: 'Each wheel follows the ground on its own, drops into holes and can bog down in wet fields.', icon: 'Focus' },
+    { title: 'Touch controls', desc: 'Steering wheel, pedals, gears and arm controls laid out for phones and tablets.', icon: 'Smartphone' },
+    { title: 'Under development', desc: 'What you see is real gameplay footage from the current version. More is on the way.', icon: 'Sparkles' },
   ],
 };

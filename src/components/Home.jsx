@@ -40,7 +40,7 @@ export default function Home() {
               transition={{ duration: 0.6, ease: EASE, delay: i * 0.06 }}
             >
               <a href={productUrl(product)} className="project-icon-link" aria-label={`Explore ${product.shortName}`}>
-                <img src={product.logo} alt="" className="project-icon" width="80" height="80" />
+                <img src={product.logo} alt="" className="project-icon" width="80" height="80" loading="lazy" decoding="async" />
               </a>
               <div className="project-copy">
                 <div className="project-meta">
@@ -58,7 +58,7 @@ export default function Home() {
                 </div>
                 {product.privacyUrl
                   ? <a className="privacy-link" href={product.privacyUrl} aria-label={`${product.shortName} privacy policy`}>Privacy policy</a>
-                  : product.comingSoon && <span className="privacy-link">Coming soon to Android</span>}
+                  : product.comingSoon && <span className="privacy-link">{product.comingTo ?? 'Coming soon to Android'}</span>}
               </div>
             </motion.article>
           ))}
