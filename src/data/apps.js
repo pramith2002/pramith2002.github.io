@@ -170,20 +170,19 @@ Log spending in seconds from your home-screen widget. ZeroPoint is private and w
   ],
 };
 
-// The game has no final name yet. Change name and shortName here when it does; keep the id, because the
-// wishlist link on YouTube and the Google Sheet use it.
+// Keep the id: the wishlist link on YouTube and the Google Sheet use it.
 export const drivingGame = {
   id: 'driving-game',
-  name: 'Heavy Driving Game',
-  shortName: 'Heavy Driving Game',
+  name: 'Heavy Machines: Dig & Haul',
+  shortName: 'Dig & Haul',
   tagline: 'Drive real heavy machines. Feel every tonne.',
   logo: 'assets/driving-game/logo.webp',
   screenshots: Array.from({ length: 7 }, (_, i) => `assets/driving-game/s${i + 1}.webp`),
   landscape: true,
   playStore: null,
-  privacyUrl: null,
+  privacyUrl: './privacy-dighaul.html',
   comingSoon: true,
-  description: `A heavy machinery game for Android and iOS, built around real mechanisms, real physics and real weight. Dig with a backhoe loader, fill the truck, then get the load where it needs to go.
+  description: `A heavy machinery game for Android and iOS, built around real mechanisms, real physics and real weight. A landslide has cut the mountain road. Open it again over six hard jobs with a backhoe loader, a tipper truck, an excavator, a forklift and a bulldozer, or drive freely around the village.
 
 Take a corner too fast with 8 tonnes on the back and the truck will roll over. Drive into soft ground and it will sink. The game is still under development, so everything may change.`,
   features: [
