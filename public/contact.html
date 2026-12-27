@@ -45,7 +45,7 @@
     h1,h2,h3 { font-family:'Bricolage Grotesque',sans-serif; }
     h1 { font-size:clamp(54px,9vw,108px); line-height:1; letter-spacing:-.055em; margin:0 0 25px; }
     .intro { max-width:650px; font-size:clamp(17px,2vw,20px); color:var(--muted); margin:0; }
-    .contacts { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin:42px 0 56px; }
+    .contacts { max-width:550px; margin:42px 0 56px; }
     .card { background:var(--surface); border:1px solid var(--line); border-radius:24px; padding:30px; min-width:0; }
     .card-top { display:flex; justify-content:space-between; align-items:center; gap:16px; }
     .initial { display:grid; place-items:center; width:46px; height:46px; border:1px solid var(--line); border-radius:50%; font-family:'Bricolage Grotesque',sans-serif; font-size:22px; font-weight:700; color:var(--accent); }
@@ -67,8 +67,8 @@
     @media(max-width:640px) {
       .wrap { width:calc(100% - 36px); } header { padding:23px 0; gap:12px; }
       .brand { font-size:19px; gap:7px; } .brand svg { width:25px; height:25px; } .back { font-size:12px; }
-      main { padding:50px 0; } .contacts,.details { grid-template-columns:1fr; }
-      .contacts { gap:14px; margin:30px 0 38px; } .card { padding:25px; border-radius:20px; }
+      main { padding:50px 0; } .details { grid-template-columns:1fr; }
+      .contacts { margin:30px 0 38px; } .card { padding:25px; border-radius:20px; }
       .email { font-size:17px; } .details { gap:28px; }
     }
   </style>
@@ -89,22 +89,16 @@
       <p class="intro">Need a hand with an app, found a bug, or have an idea to share? Get in touch with the people behind Horizon Builds.</p>
       <section class="contacts" aria-label="Contact information">
         <article class="card">
-          <div class="card-top"><span class="initial" aria-hidden="true">P</span><span aria-hidden="true">&#8599;</span></div>
-          <h2>Pramith</h2>
-          <p class="role">Co-founder &middot; Developer</p>
-          <a class="email" href="mailto:pramith303@gmail.com">pramith303@gmail.com</a>
-        </article>
-        <article class="card">
-          <div class="card-top"><span class="initial" aria-hidden="true">A</span><span aria-hidden="true">&#8599;</span></div>
-          <h2>Abhiram</h2>
-          <p class="role">Co-founder &middot; Developer</p>
-          <a class="email" href="mailto:tsabhiram2004@gmail.com">tsabhiram2004@gmail.com</a>
+          <div class="card-top"><span class="initial" aria-hidden="true">H</span><span aria-hidden="true">&#8599;</span></div>
+          <h2>Horizon Builds</h2>
+          <p class="role">App support, feedback &amp; collaboration</p>
+          <a class="email" href="mailto:horizonbuilds2026@gmail.com">horizonbuilds2026@gmail.com</a>
         </article>
       </section>
       <div class="details">
         <section aria-labelledby="support-title">
           <h2 id="support-title">App support</h2>
-          <p>For help with Arrowmio, Draw &amp; Paint: Sketchflow, Flipbook 2D or Expiry Guard, email either address above.</p>
+          <p>For help with Arrowmio, Draw &amp; Paint: Sketchflow, Flipbook 2D or Expiry Guard, email us at the address above.</p>
           <p>To help us understand the issue, include:</p>
           <ul><li>The app name and version.</li><li>Your device model and operating system.</li><li>What happened and the steps that led to it.</li></ul>
           <p>Please don&rsquo;t send passwords, payment card details or other sensitive information.</p>
@@ -112,7 +106,7 @@
         <section aria-labelledby="feedback-title">
           <h2 id="feedback-title">Feedback &amp; collaboration</h2>
           <p>Have a feature suggestion or want to work together? Tell us a little about your idea by email.</p>
-          <p>For questions about your data or Arrowmio&rsquo;s privacy policy, use the same contact addresses. Read the <a href="./privacy-arrowmio.html">Arrowmio privacy policy</a> for more information.</p>
+          <p>For questions about your data or Arrowmio&rsquo;s privacy policy, use the same email address. Read the <a href="./privacy-arrowmio.html">Arrowmio privacy policy</a> for more information.</p>
         </section>
       </div>
     </main>

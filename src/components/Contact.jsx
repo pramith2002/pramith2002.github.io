@@ -29,20 +29,18 @@ export default function Contact() {
           </span>
         </h2>
 
-        <div className="mt-14 flex flex-col sm:flex-row items-center justify-center gap-4">
-          {['pramith303@gmail.com', 'tsabhiram2004@gmail.com'].map((email) => (
-            <Magnetic key={email} strength={0.2}>
-              <a
-                href={`mailto:${email}`}
-                className="group inline-flex items-center gap-3 rounded-full bg-fg text-ink pl-2 pr-6 py-2 font-bold hover:bg-volt hover:text-on-accent transition-colors"
-              >
-                <span className="grid place-items-center w-10 h-10 rounded-full bg-ink text-fg group-hover:bg-ink group-hover:text-accent transition-colors">
-                  <Mail size={18} />
-                </span>
-                {email}
-              </a>
-            </Magnetic>
-          ))}
+        <div className="mt-14 flex justify-center">
+          <Magnetic strength={0.2}>
+            <a
+              href="mailto:horizonbuilds2026@gmail.com"
+              className="group inline-flex items-center gap-3 rounded-full bg-fg text-ink pl-2 pr-6 py-2 font-bold hover:bg-volt hover:text-on-accent transition-colors"
+            >
+              <span className="grid place-items-center w-10 h-10 rounded-full bg-ink text-fg group-hover:bg-ink group-hover:text-accent transition-colors">
+                <Mail size={18} />
+              </span>
+              horizonbuilds2026@gmail.com
+            </a>
+          </Magnetic>
         </div>
       </div>
 
